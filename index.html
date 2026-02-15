@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KM to Miles Unit Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="glass-card w-full max-w-md p-8 rounded-3xl shadow-2xl">
+        <h1 class="text-3xl font-extrabold text-gray-800 mb-2 text-center">Converter</h1>
+        <p class="text-gray-500 text-center mb-8">Distance Conversion Tool</p>
+
+        <div class="space-y-6">
+            <!-- Input Section -->
+            <div>
+                <label for="inputValue" class="block text-sm font-medium text-gray-700 mb-2">Enter Distance</label>
+                <input type="number" id="inputValue" placeholder="0.00" 
+                    class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-lg transition-all"
+                    oninput="convert()">
+            </div>
+
+            <!-- Toggle Direction -->
+            <div>
+                <label for="direction" class="block text-sm font-medium text-gray-700 mb-2">Conversion Direction</label>
+                <select id="direction" 
+                    class="w-full p-4 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none text-gray-700 transition-all cursor-pointer"
+                    onchange="convert()">
+                    <option value="km-to-mi">Kilometers to Miles (km → mi)</option>
+                    <option value="mi-to-km">Miles to Kilometers (mi → km)</option>
+                </select>
+            </div>
+
+            <!-- Result Section -->
+            <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 text-center">
+                <span class="text-sm text-blue-600 font-semibold uppercase tracking-wider">Result</span>
+                <div id="resultDisplay" class="text-4xl font-bold text-blue-900 mt-1">0.00</div>
+                <div id="unitLabel" class="text-sm text-blue-500 mt-1 font-medium italic">miles</div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-xs text-gray-400">
+            Conversion rates: 1 km ≈ 0.621371 mi
+        </div>
+    </div>
+
+    <script>
+        function convert() {
+            const val = parseFloat(document.getElementById('inputValue').value);
+            const direction = document.getElementById('direction').value;
+            const resultDisplay = document.getElementById('resultDisplay');
+            const unitLabel = document.getElementById('unitLabel');
+
+            if (isNaN(val)) {
+                resultDisplay.innerText = "0.00";
+                return;
+            }
+
+            let result = 0;
+            let label = "";
+
+            if (direction === "km-to-mi") {
+                // Formula: km * 0.621371
+                result = val * 0.621371;
+                label = "miles";
+            } else {
+                // Formula: mi / 0.621371
+                result = val / 0.621371;
+                label = "kilometers";
+            }
+
+            // Display formatted result (max 4 decimal places)
+            resultDisplay.innerText = parseFloat(result.toFixed(4));
+            unitLabel.innerText = label;
+        }
+    </script>
+</body>
+</html>
